@@ -8,6 +8,9 @@ class Authority(models.Model):
     email = models.EmailField()
     focus = models.CharField(max_length=200, blank=True)
 
+    class Meta:
+        verbose_name_plural = "Authorities"
+
     def __str__(self):
         return self.name
 
