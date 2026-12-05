@@ -1,6 +1,12 @@
-from django.db import models
+from django.conf import settings
 from django.contrib.auth.models import User
+from django.core.files.storage import FileSystemStorage
+from django.db import models
 from django.utils import timezone
+
+
+def private_storage():
+    return FileSystemStorage(location=settings.BASE_DIR / 'private_media')
 
 
 class Authority(models.Model):
@@ -49,8 +55,8 @@ class Subscription(models.Model):
 
 class MapAsset(models.Model):
     title = models.CharField(max_length=100)
-    simplified_image = models.ImageField(upload_to='maps/')
-    detailed_image = models.ImageField(upload_to='maps/', blank=True)
+    simplified_image = models.ImageField(upload_to='maps/', storage=private_storage)
+    detailed_image = models.ImageField(upload_to='maps/', storage=private_storage, blank=True)
     south = models.FloatField()
     west = models.FloatField()
     north = models.FloatField()
