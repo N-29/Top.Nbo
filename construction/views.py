@@ -1,8 +1,11 @@
 from django.contrib.auth.models import User
 from django.core.mail import EmailMessage
+from django.utils import timezone
 from rest_framework import generics, permissions
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.parsers import MultiPartParser, FormParser
-from .models import Authority, Report
+from rest_framework.response import Response
+from .models import Authority, Report, Subscription, Statistic
 from .serializers import AuthoritySerializer, RegisterSerializer, ReportSerializer
 
 
@@ -52,3 +55,23 @@ class ReportListCreateView(generics.ListCreateAPIView):
             report.save()
         except Exception as e:
             print("Email failed:", e)
+
+
+@api_view(['GET'])
+@permission_classes([permissions.AllowAny])
+def stats(request):
+    recorded = [
+        {
+            'label': s.label,
+            'value': s.value,
+            'source_note': s.source_note,
+        }
+        for s in Statistic.objects.all()
+    ]
+    return Response({
+        'statistics': recorded,
+        'reports_filed': Report.objects.count(),
+        'active_subscribers': Subscription.objects.filter(
+            expires_at__gt=timezone.now()
+        ).count(),
+    })
