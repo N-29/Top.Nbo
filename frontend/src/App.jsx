@@ -2,15 +2,14 @@ import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
-
-function Placeholder({ title }) {
-  return (
-    <section className="page">
-      <h1>{title}</h1>
-      <p className="muted">This page is built in a later step.</p>
-    </section>
-  )
-}
+import About from './pages/About.jsx'
+import Statistics from './pages/Statistics.jsx'
+import Report from './pages/Report.jsx'
+import Authorities from './pages/Authorities.jsx'
+import NairobiMap from './pages/NairobiMap.jsx'
+import Subscribe from './pages/Subscribe.jsx'
+import Contact from './pages/Contact.jsx'
+import Login from './pages/Login.jsx'
 
 export default function App() {
   return (
@@ -19,13 +18,14 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<Placeholder title="About Top.Nbo" />} />
-          <Route path="/report" element={<Placeholder title="File a Report" />} />
-          <Route path="/contact" element={<Placeholder title="Contact Us" />} />
-          <Route path="/authorities" element={<Placeholder title="Authorities" />} />
-          <Route path="/nairobi" element={<Placeholder title="Nairobi" />} />
-          <Route path="/subscribe" element={<Placeholder title="Subscribe" />} />
-          <Route path="/login" element={<Placeholder title="Log in" />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/statistics" element={<Statistics />} />
+          <Route path="/report" element={<Report />} />
+          <Route path="/authorities" element={<Authorities />} />
+          <Route path="/nairobi" element={<NairobiMap />} />
+          <Route path="/subscribe" element={<Subscribe />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
         </Routes>
       </main>
       <Footer />

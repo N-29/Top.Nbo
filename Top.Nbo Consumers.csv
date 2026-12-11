@@ -1,0 +1,4 @@
+User ID,Username,Email,Role,Joined At,Subscription Status,Subscription Expires At,Reports Filed,Total Paid (KES)
+1,admin,noelaweramundi@gmail.com,Admin,2026-12-01 19:35,Inactive,,0,0
+2,gatetest,g@example.com,Citizen,2026-12-05 17:37,Active,2027-01-04 17:37,0,0
+3,mwananchi,mwananchi@demo.topnbo.ke,Citizen,2026-12-10 13:56,Active,2027-02-08 15:37,0,200

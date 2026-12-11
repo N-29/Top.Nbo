@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Django Backend (Port 8000)",
+      "type": "shell",
+      "command": ".\\venv\\Scripts\\python.exe manage.py runserver 8000",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start React Frontend (Vite Port 5173)",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "command": "npm.cmd run dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Top.Nbo (Backend + Frontend)",
+      "dependsOn": [
+        "Start Django Backend (Port 8000)",
+        "Start React Frontend (Vite Port 5173)"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

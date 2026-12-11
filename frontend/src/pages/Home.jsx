@@ -3,13 +3,7 @@ import { Link } from 'react-router-dom'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { API } from '../api.js'
-
-// Approximate locations, for illustration only
-const INCIDENTS = [
-  { name: 'Eastleigh', detail: '12-storey building, 23 Oct 2026. 8 dead.', lat: -1.2745, lng: 36.8470 },
-  { name: 'Syokimau', detail: '8-storey building, 13 Nov 2026. 6 dead.', lat: -1.3556, lng: 36.9393 },
-  { name: 'Riverside Drive', detail: 'Retaining wall, 14 Nov 2026. 4 dead.', lat: -1.2685, lng: 36.8040 },
-]
+import { COLLAPSE_GALLERY, INCIDENTS } from '../data/nairobiData.js'
 
 function IncidentMap() {
   const ref = useRef(null)
@@ -23,8 +17,11 @@ function IncidentMap() {
 
     INCIDENTS.forEach((i) => {
       L.circleMarker([i.lat, i.lng], {
-        radius: 10, color: '#ffffff', weight: 2,
-        fillColor: '#3b6fe0', fillOpacity: 0.9,
+        radius: 10,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: '#1e3a8a',
+        fillOpacity: 0.92,
       })
         .addTo(map)
         .bindPopup(`<strong>${i.name}</strong><br>${i.detail}`)
@@ -47,7 +44,7 @@ export default function Home() {
         return res.json()
       })
       .then((data) => setStats(data))
-      .catch(() => setError('Could not load statistics. Is the Django server running?'))
+      .catch(() => setError('Could not load statistics right now. Please try again shortly.'))
   }, [])
 
   return (
@@ -55,18 +52,20 @@ export default function Home() {
       <section className="hero">
         <h1>See the land. Spot the risk. Speak up.</h1>
         <p>
-          Top.Nbo gives every Nairobi resident simple topographic and relief maps,
-          so you can understand the ground you live on before you rent, buy or build,
-          and report structural concerns straight to the right authority.
+          Top.Nbo delivers Nairobi terrain maps in clear language so every resident can understand
+          the ground they live on and report structural concerns early.
         </p>
         <div className="actions">
           <Link to="/report" className="btn">File a report</Link>
-          <Link to="/nairobi" className="btn btn-outline">View the Nairobi map</Link>
+          <Link to="/nairobi" className="btn btn-outline">View Nairobi map</Link>
         </div>
       </section>
 
       <section className="section">
-        <h2>Why this matters</h2>
+        <div className="section-head">
+          <h2>Key Figures</h2>
+          <p className="muted">Tracked Nairobi collapses and citizen submissions.</p>
+        </div>
         {error && <p className="error">{error}</p>}
         {!stats && !error && <p className="muted">Loading statistics…</p>}
         {stats && (
@@ -83,24 +82,69 @@ export default function Home() {
             </div>
           </div>
         )}
-        <p className="muted small">
-          Collapses between 23 Oct and 14 Nov 2026, from news reports (AP, Reuters,
-          Nation Africa, Citizen Digital). Not an official government register.
+        <p className="muted small" style={{ marginTop: '0.9rem' }}>
+          Reported collapses between 23 Oct and 14 Nov 2026 from Citizen Digital KE, Nation Africa,
+          AP, and Reuters.{' '}
+          <Link to="/statistics" style={{ color: '#4f7be0', textDecoration: 'underline' }}>
+            View statistics
+          </Link>
         </p>
       </section>
 
       <section className="section">
-        <h2>Where it happened</h2>
-        <p className="muted">Click a marker. Positions are approximate.</p>
+        <div className="section-head">
+          <h2>Recent Collapse Sites</h2>
+          <p className="muted">Field scenes showing why early reporting matters.</p>
+        </div>
+        <div className="grid-3">
+          {COLLAPSE_GALLERY.map((item) => (
+            <article className="gallery-card" key={item.src}>
+              <img src={item.src} alt={item.title} />
+              <div className="caption">
+                <h3 style={{ fontSize: '1.05rem' }}>{item.title}</h3>
+                <p className="muted small" style={{ marginBottom: 0 }}>{item.caption}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <h2>Nairobi Incident Map</h2>
+          <p className="muted">Click any marker on the OpenStreetMap view for details.</p>
+        </div>
         <IncidentMap />
       </section>
 
       <section className="section">
-        <h2>How it works</h2>
-        <div className="grid">
-          <div className="card"><h3>1. Understand</h3><p className="muted">Read simplified topographic and relief maps of Nairobi.</p></div>
-          <div className="card"><h3>2. Report</h3><p className="muted">Photograph a crack or malpractice and send it with your location.</p></div>
-          <div className="card"><h3>3. Act</h3><p className="muted">Your report goes straight to the authority that can intervene.</p></div>
+        <div className="section-head">
+          <h2>How Top.Nbo Works</h2>
+        </div>
+        <div className="grid-3">
+          <div className="card">
+            <h3>Understand</h3>
+            <p className="muted">Explore OpenStreetMap and simplified Nairobi relief layers with no GIS training needed.</p>
+          </div>
+          <div className="card">
+            <h3>Report</h3>
+            <p className="muted">Photograph wall cracks or dampness and pin your location in seconds.</p>
+          </div>
+          <div className="card">
+            <h3>Connect</h3>
+            <p className="muted">Route reports directly to Kenyan construction and safety authorities.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="card-highlight">
+          <h2>Why I Built Top.Nbo</h2>
+          <p className="muted" style={{ maxWidth: '64ch' }}>
+            As a trained astrophysicist, I learned that people only embrace an idea once they truly
+            understand it. Top.Nbo brings that same clarity to Nairobi terrain and building safety.
+          </p>
+          <Link to="/about" className="btn btn-white btn-small">Read our story</Link>
         </div>
       </section>
     </>

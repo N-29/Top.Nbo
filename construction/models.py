@@ -11,8 +11,12 @@ def private_storage():
 
 class Authority(models.Model):
     name = models.CharField(max_length=150)
+    code = models.CharField(max_length=20, blank=True)
     email = models.EmailField()
+    phone = models.CharField(max_length=40, blank=True)
     focus = models.CharField(max_length=200, blank=True)
+    jurisdiction = models.CharField(max_length=200, blank=True)
+    is_synthetic_contact = models.BooleanField(default=True)
 
     class Meta:
         verbose_name_plural = "Authorities"
@@ -31,6 +35,8 @@ class Report(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     authority = models.ForeignKey(Authority, on_delete=models.SET_NULL, null=True)
     image = models.ImageField(upload_to='reports/')
+    issue_type = models.CharField(max_length=100, default='Structural Crack')
+    severity_code = models.PositiveSmallIntegerField(default=3)
     description = models.TextField()
     location_text = models.CharField(max_length=200)
     latitude = models.FloatField(null=True, blank=True)
@@ -74,3 +80,37 @@ class Statistic(models.Model):
 
     def __str__(self):
         return f"{self.label}: {self.value}"
+
+
+class MpesaTransaction(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('completed', 'Completed'),
+        ('failed', 'Failed'),
+    ]
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='mpesa_transactions')
+    phone_number = models.CharField(max_length=20)
+    amount = models.PositiveIntegerField(default=100)
+    merchant_request_id = models.CharField(max_length=100, blank=True)
+    checkout_request_id = models.CharField(max_length=100, unique=True)
+    mpesa_receipt_number = models.CharField(max_length=60, blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    result_desc = models.CharField(max_length=255, blank=True)
+    mode = models.CharField(max_length=30, default='sandbox_simulator')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"M-Pesa {self.checkout_request_id} ({self.status})"
+
+
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=120)
+    email = models.EmailField()
+    subject = models.CharField(max_length=150)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.subject} - {self.name}"
